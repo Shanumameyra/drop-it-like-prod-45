@@ -44,7 +44,7 @@ duplicates other entries).
 ## Repo
 
 - GitHub: https://github.com/Shanumameyra/drop-it-like-prod-45
-- Commit sha: (diisi setelah push)
+- Commit sha: `18a57d95f3d9c30769af6aa89648f9d0c17b85ed` (main, pushed)
 - README: 3 live make.fun badges, each wrapped in a link to the bounty page
 - About: homepage = bounty page URL, topic `makefun`
 - LICENSE: MIT, contains `SPDX-License-Identifier: MIT`
