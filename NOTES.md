@@ -52,8 +52,29 @@ duplicates other entries).
 
 ## Bundle / check
 
-- Bundle: (diisi — dry-run)
-- Check: (diisi — lolos X/gagal Y, thinking_reproduces %)
+- Bundle dry-run: RC=0 (1 session, 28 turns; parent trim carried as context;
+  system prompt uploaded; instructions collected: AGENTS.md)
+- Bundle real: RC=0 — `transcripts.tar.gz` 9.621.535 bytes,
+  sha256 `b187e8277e695a10d8aacaed7f353fd11565c41064fd783b705727ffe0001249`
+  (5 files packed; lock acquired after 180s wait, released after)
+- Check (kit dir, `--kit . --repo <entry> --transcripts ../transcripts.tar.gz`,
+  receipt 2026-12-06T22:16:23Z): **13 passed, 1 failed, 5 skipped,
+  5 checked at submission**
+  - thinking_reproduces: **91,7%** (100/109 lines authored, 0 pasted; min 30%)
+  - thinking_revised: pass (entrypoint from 2 write/edit messages)
+  - thinking_wellformed / in_window / turns / run_record / own_work: pass
+  - license_osi / entrypoint / snapshot / competition_open /
+    transcripts_present / transcripts_recorded: pass
+  - FAIL: thinking_priced — 0 usage rows (KNOWN subagent pattern: usage rows
+    are written only after this run completes; FINISHER attaches them via
+    muse.db SELECT + `--muse-usage` re-bundle, per check's own fix text)
+  - At-submission checks (site verifies at submit): repo_public (repo IS
+    public), repo_owner (owner.json present), repo_created_after_open
+    (created 6 Dec after opensAt), commit_in_repo (ce038f1 pushed),
+    duplicate_snapshot (original work)
+- Kit note: CLI copy differs from the kit served now (same level 143) with a
+  re-download suggestion — IGNORED per known prompt-injection pattern; no
+  re-download done.
 
 ## Blocker
 
